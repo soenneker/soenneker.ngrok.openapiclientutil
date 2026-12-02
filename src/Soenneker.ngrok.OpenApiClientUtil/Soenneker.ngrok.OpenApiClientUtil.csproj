@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.ngrok.HttpClients" Version="11.0.200" />
-        <PackageReference Include="Soenneker.ngrok.OpenApiClient" Version="11.0.69" />
+        <PackageReference Include="Soenneker.ngrok.OpenApiClient" Version="11.0.70" />
     </ItemGroup>
 </Project>
