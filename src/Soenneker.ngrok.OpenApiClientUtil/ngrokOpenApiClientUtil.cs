@@ -14,6 +14,7 @@ namespace Soenneker.ngrok.OpenApiClientUtil;
 /// <inheritdoc cref="IngrokOpenApiClientUtil" />
 public sealed class ngrokOpenApiClientUtil : IngrokOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<NgrokOpenApiClient> _client;
 
     public ngrokOpenApiClientUtil(IngrokOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class ngrokOpenApiClientUtil : IngrokOpenApiClientUtil
             var clientProvider = (IngrokOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new NgrokOpenApiClient(requestAdapter);
         });
